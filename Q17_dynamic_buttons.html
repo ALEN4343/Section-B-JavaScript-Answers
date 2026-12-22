@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Q17 - Dynamic DOM Manipulation</title>
+</head>
+<body>
+  <!-- Q17. Dynamic DOM Manipulation
+       Generate four quiz answer buttons from an array and append them
+       to a <div> using document.createElement(). -->
+
+  <h2>What does HTML stand for?</h2>
+  <div id="answers"></div>
+  <p id="message"></p>
+
+  <script>
+    const options = [
+      "Hyper Text Markup Language",
+      "High Text Machine Language",
+      "Hyperlink and Text Markup Language",
+      "Home Tool Markup Language"
+    ];
+
+    const answersDiv = document.getElementById("answers");
+
+    options.forEach((option) => {
+      const button = document.createElement("button"); // create the button
+      button.textContent = option;                     // set its text
+      button.style.margin = "5px";
+
+      button.addEventListener("click", () => {
+        document.getElementById("message").textContent = "You selected: " + option;
+      });
+
+      answersDiv.appendChild(button);                  // append to the div
+    });
+
+    console.log("Buttons created:", answersDiv.children.length);
+  </script>
+</body>
+</html>
+
+<!--
+OUTPUT (open Q17_dynamic_buttons.html in a browser):
+
+What does HTML stand for?
+[Hyper Text Markup Language] [High Text Machine Language]
+[Hyperlink and Text Markup Language] [Home Tool Markup Language]
+
+Console:
+Buttons created: 4
+
+Clicking a button, e.g. the first one, shows below the buttons:
+You selected: Hyper Text Markup Language
+-->

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Q20 - Integrated Quiz Application</title>
+</head>
+<body>
+  <!-- Q20. Integrated Quiz Application
+       - Store three quiz questions in a JSON array.
+       - Randomly select a question.
+       - Dynamically display the question and its four options.
+       - Compare the selected answer with the correct answer.
+       - Update and display the score. -->
+
+  <h2>Integrated Quiz</h2>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <p id="result"></p>
+  <h3 id="score">Score: 0</h3>
+  <button id="nextBtn">Next Question</button>
+
+  <script>
+    // 1. Three quiz questions stored in a JSON array
+    const quizJSON = `[
+      { "question": "What does AJAX stand for?",
+        "options": ["Asynchronous JavaScript and XML", "Advanced Java and XHTML",
+                    "Automatic JSON and XML", "Async Java Execution"],
+        "answer": "Asynchronous JavaScript and XML" },
+      { "question": "Which method fetches data from an API?",
+        "options": ["get()", "fetch()", "request()", "load()"],
+        "answer": "fetch()" },
+      { "question": "Which format is used to exchange data with APIs?",
+        "options": ["CSV", "HTML", "JSON", "TXT"],
+        "answer": "JSON" }
+    ]`;
+    const quiz = JSON.parse(quizJSON);
+
+    let score = 0;
+    const questionEl = document.getElementById("question");
+    const optionsDiv = document.getElementById("options");
+    const resultEl = document.getElementById("result");
+    const scoreEl = document.getElementById("score");
+
+    function showRandomQuestion() {
+      // 2. Randomly select a question
+      const q = quiz[Math.floor(Math.random() * quiz.length)];
+
+      // 3. Dynamically display the question and its four options
+      questionEl.textContent = q.question;
+      optionsDiv.innerHTML = "";
+      resultEl.textContent = "";
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.style.margin = "5px";
+        btn.addEventListener("click", () => {
+          // 4. Compare the selected answer with the correct answer
+          if (opt === q.answer) {
+            score += 2;
+            resultEl.textContent = "Correct!";
+          } else {
+            resultEl.textContent = "Wrong! Correct answer: " + q.answer;
+          }
+          // 5. Update and display the score
+          scoreEl.textContent = "Score: " + score;
+          console.log(`Q: ${q.question} | Selected: ${opt} | Score: ${score}`);
+          optionsDiv.querySelectorAll("button").forEach((b) => (b.disabled = true));
+        });
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", showRandomQuestion);
+    showRandomQuestion();
+  </script>
+</body>
+</html>
+
+<!--
+OUTPUT (open Q20_integrated_quiz_app.html in a browser) - the question is picked at random:
+
+Integrated Quiz
+What does AJAX stand for?
+[Asynchronous JavaScript and XML] [Advanced Java and XHTML]
+[Automatic JSON and XML] [Async Java Execution]
+Score: 0
+[Next Question]
+
+After clicking "Asynchronous JavaScript and XML":
+Correct!
+Score: 2
+Console: Q: What does AJAX stand for? | Selected: Asynchronous JavaScript and XML | Score: 2
+
+After clicking "Next Question" and choosing a wrong option, e.g. "get()":
+Which method fetches data from an API?
+Wrong! Correct answer: fetch()
+Score: 2
+Console: Q: Which method fetches data from an API? | Selected: get() | Score: 2
+-->

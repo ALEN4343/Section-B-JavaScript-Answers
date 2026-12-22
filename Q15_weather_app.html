@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Q15 - Dynamic Weather Application</title>
+</head>
+<body>
+  <!-- Q15. Dynamic Weather Application
+       Get weather information from an external weather API (Open-Meteo, no API key needed)
+       and show the city name and temperature inside an HTML element. -->
+
+  <h2>Weather App</h2>
+  <input type="text" id="cityInput" value="Bengaluru">
+  <button id="getWeatherBtn">Get Weather</button>
+
+  <div id="weather">Loading...</div>
+
+  <script>
+    const weatherDiv = document.getElementById("weather");
+
+    async function getWeather(city) {
+      try {
+        weatherDiv.textContent = "Loading...";
+
+        // 1. Convert the city name into latitude/longitude
+        const geoRes = await fetch(
+          "https://geocoding-api.open-meteo.com/v1/search?count=1&name=" +
+            encodeURIComponent(city)
+        );
+        if (!geoRes.ok) throw new Error("Geocoding request failed");
+        const geoData = await geoRes.json();
+        if (!geoData.results) throw new Error("City not found");
+
+        const place = geoData.results[0];
+
+        // 2. Get the current temperature for that location
+        const weatherRes = await fetch(
+          "https://api.open-meteo.com/v1/forecast?current_weather=true" +
+            "&latitude=" + place.latitude +
+            "&longitude=" + place.longitude
+        );
+        if (!weatherRes.ok) throw new Error("Weather request failed");
+        const weatherData = await weatherRes.json();
+
+        const temp = weatherData.current_weather.temperature;
+
+        // 3. Display it dynamically in the HTML element
+        weatherDiv.innerHTML =
+          "<h3>City: " + place.name + "</h3>" +
+          "<p>Temperature: " + temp + " &deg;C</p>";
+      } catch (error) {
+        weatherDiv.textContent = "Error: " + error.message;
+      }
+    }
+
+    document.getElementById("getWeatherBtn").addEventListener("click", () => {
+      getWeather(document.getElementById("cityInput").value);
+    });
+
+    getWeather("Bengaluru"); // load a default city on page open
+  </script>
+</body>
+</html>
+
+<!--
+OUTPUT (open Q15_weather_app.html in a browser):
+
+Weather App
+[ Bengaluru ] [Get Weather]
+
+City: Bengaluru
+Temperature: 25.9 °C
+
+(The temperature is live data, so the number changes with the actual weather.
+ Typing another city, e.g. "Mumbai", and clicking "Get Weather" updates the div.)
+-->

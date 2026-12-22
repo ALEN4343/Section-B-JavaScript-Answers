@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Q19 - Quiz Scoring Logic</title>
+</head>
+<body>
+  <!-- Q19. Quiz Scoring and Timer Logic
+       - Each correct answer awards 2 marks.
+       - Each incorrect answer awards 0 marks.
+       - The score is updated dynamically after selecting an answer. -->
+
+  <h2>Quiz</h2>
+  <div id="quiz"></div>
+  <h3 id="score">Score: 0</h3>
+
+  <script>
+    const questions = [
+      { question: "What does JSON stand for?",
+        options: ["JavaScript Object Notation", "Java Source Open Network"],
+        answer: "JavaScript Object Notation" },
+      { question: "Which method converts JSON text to an object?",
+        options: ["JSON.stringify()", "JSON.parse()"],
+        answer: "JSON.parse()" },
+      { question: "Which keyword declares a constant?",
+        options: ["let", "const"],
+        answer: "const" }
+    ];
+
+    let score = 0;
+    const quizDiv = document.getElementById("quiz");
+    const scoreEl = document.getElementById("score");
+
+    function checkAnswer(q, selected, buttons) {
+      if (selected === q.answer) {
+        score += 2;           // correct answer: +2 marks
+        console.log(`"${selected}" is correct (+2). Score: ${score}`);
+      } else {
+        score += 0;           // incorrect answer: 0 marks
+        console.log(`"${selected}" is incorrect (+0). Score: ${score}`);
+      }
+      buttons.forEach((b) => (b.disabled = true)); // one attempt per question
+      scoreEl.textContent = "Score: " + score;     // update score dynamically
+    }
+
+    questions.forEach((q) => {
+      const p = document.createElement("p");
+      p.textContent = q.question;
+      quizDiv.appendChild(p);
+
+      const buttons = [];
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.addEventListener("click", () => checkAnswer(q, opt, buttons));
+        buttons.push(btn);
+        quizDiv.appendChild(btn);
+      });
+    });
+  </script>
+</body>
+</html>
+
+<!--
+OUTPUT (open Q19_quiz_scoring.html in a browser):
+
+Quiz
+What does JSON stand for?
+[JavaScript Object Notation] [Java Source Open Network]
+Which method converts JSON text to an object?
+[JSON.stringify()] [JSON.parse()]
+Which keyword declares a constant?
+[let] [const]
+Score: 0
+
+Example: choosing "JavaScript Object Notation" (correct), "JSON.stringify()" (wrong), "let" (wrong)
+
+Console:
+"JavaScript Object Notation" is correct (+2). Score: 2
+"JSON.stringify()" is incorrect (+0). Score: 2
+"let" is incorrect (+0). Score: 2
+
+Page heading updates to:
+Score: 2
+
+(All three correct gives Score: 6)
+-->
